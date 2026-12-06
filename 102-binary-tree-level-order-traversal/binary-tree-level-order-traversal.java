@@ -22,17 +22,14 @@ class Solution {
         q.add(temp);
         while(!q.isEmpty()){
             List<Integer> al = new ArrayList<>();
-            List<TreeNode> t = new ArrayList<>();
-            while(!q.isEmpty()){
+            int n = q.size();
+            for(int i = 0 ; i < n ; i++){
                 TreeNode c = q.poll();
                 al.add(c.val);
-                t.add(c);
+                if(c.left != null) q.add(c.left);
+                if(c.right != null) q.add(c.right);
             }
             ans.add(al);
-            for(TreeNode i : t){
-                if(i.left != null) q.offer(i.left);
-                if(i.right != null) q.offer(i.right);
-            }
         }
         return ans;
     }
