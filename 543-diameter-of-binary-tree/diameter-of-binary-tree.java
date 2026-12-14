@@ -14,31 +14,18 @@
  * }
  */
 class Solution {
-    public int maxDepth(TreeNode t){
+    int diameter = 0;
+    public int height(TreeNode t){
         if(t == null){
             return 0;
-        } 
-        return 1 + Math.max(maxDepth(t.left), maxDepth(t.right));
+        }
+        int lh = height(t.left);
+        int rh = height(t.right);
+        diameter = Math.max(diameter, lh + rh);
+        return  Math.max(lh , rh) + 1;
     }
     public int diameterOfBinaryTree(TreeNode root) {
-        Stack<TreeNode> s = new Stack<>();
-        s.push(root);
-        int max = -101;
-    
-        while(!s.isEmpty()){
-            int rightHeight = 0;
-            int leftHeight = 0;
-            TreeNode t = s.pop();
-            if(t.right != null)    {
-                s.push(t.right);
-                rightHeight = maxDepth(t.right);
-            }  
-            if(t.left != null) {    
-                s.push(t.left); 
-                leftHeight = maxDepth(t.left);
-            }
-            max = Math.max(max, leftHeight + rightHeight );
-        }
-        return max ;
+        height(root);
+        return diameter;
     }
 }
