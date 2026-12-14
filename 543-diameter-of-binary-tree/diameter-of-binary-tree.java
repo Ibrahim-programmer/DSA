@@ -37,8 +37,8 @@ class Solution {
                 s.push(t.left); 
                 leftHeight = maxDepth(t.left);
             }
-            max = Math.max(max, leftHeight + rightHeight + 1);
+            max = Math.max(max, leftHeight + rightHeight );
         }
-        return max -1 ;
+        return max ;
     }
 }
