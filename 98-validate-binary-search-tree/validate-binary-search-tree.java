@@ -14,20 +14,12 @@
  * }
  */
 class Solution {
-    List<Integer> al;
-    public void inOrder(TreeNode t){
-        if( t== null) return;
-        inOrder(t.left);
-        al.add(t.val);
-        inOrder(t.right);
+    public boolean helper(TreeNode root, long upper, long lower){
+        if(root == null) return true;
+        if(root.val >= upper || root.val <= lower) return false;
+        return helper(root.left,root.val,lower) && helper(root.right,upper,root.val);
     }
     public boolean isValidBST(TreeNode root) {
-        al = new ArrayList<>();
-        inOrder(root);
-        int n = al.size();
-        for(int i = 1; i < n ; i++){
-            if(al.get(i) <= al.get(i - 1)) return false;
-        }
-        return true;
+        return helper(root,Long.MAX_VALUE,Long.MIN_VALUE);
     }
 }
