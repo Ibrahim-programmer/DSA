@@ -14,16 +14,22 @@
  * }
  */
 class Solution {
-    List<Integer> al;
-    public void inOrder(TreeNode n){
-        if(n == null) return;
-        inOrder(n.left);
-        al.add(n.val);
-        inOrder(n.right);
-    }
+    int c = 0;
+    int tar = -1;
     public int kthSmallest(TreeNode root, int k) {
-        al = new ArrayList<>();
-        inOrder(root);
-        return al.get(k - 1);
+        boolean val = inOrder(root,k);
+        if(val) return tar;
+        return -1;
+    }
+    public boolean inOrder(TreeNode t, int k){
+        if( t== null) return false;
+        if(inOrder(t.left,k)) return true;
+        c ++;
+        if(c == k){
+            tar = t.val; 
+            return true;
+        }
+        if(inOrder(t.right,k)) return true;
+        return false;
     }
 }
